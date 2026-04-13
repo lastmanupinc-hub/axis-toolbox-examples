@@ -1,0 +1,153 @@
+﻿{
+  "registry_version": "1.0",
+  "product": "AXIS Toolbox",
+  "project": "No Fate Payment Engine",
+  "generated_at": "2026-04-13",
+  "axis_base_url": "https://api.axis-toolbox.com",
+  "mcp_endpoint": "POST /mcp",
+  "repo_commerce_signals": {
+    "detected_providers": [
+      "adyen",
+      "stripe"
+    ],
+    "has_checkout": true,
+    "has_recurring": true,
+    "has_sca": true,
+    "has_dispute_handling": true,
+    "has_webhooks": true,
+    "total_payment_files": 5
+  },
+  "ap2_compliance_assessment": {
+    "readiness_score": 100,
+    "max_score": 100,
+    "interpretation": "production-ready",
+    "gaps": [],
+    "visa_intelligent_commerce": {
+      "network_tokenization": "likely-supported",
+      "token_service_provider": "requires-manual-verification",
+      "device_binding": "out-of-scope-for-static-analysis"
+    }
+  },
+  "catalog": [
+    {
+      "id": "free-bundle",
+      "name": "Free Analysis Bundle",
+      "programs": [
+        "search",
+        "skills",
+        "debug"
+      ],
+      "outputs": 14,
+      "tier": "free",
+      "description": "Context map, AGENTS.md, debug playbook, and 11 more artifacts â no purchase required",
+      "api_call": {
+        "method": "tools/call",
+        "tool": "analyze_repo",
+        "requires_auth": true
+      }
+    },
+    {
+      "id": "pro-all",
+      "name": "Pro Complete (All 18 Programs)",
+      "programs": [
+        "search",
+        "skills",
+        "debug",
+        "frontend",
+        "seo",
+        "optimization",
+        "theme",
+        "brand",
+        "superpowers",
+        "marketing",
+        "notebook",
+        "obsidian",
+        "mcp",
+        "artifacts",
+        "remotion",
+        "canvas",
+        "algorithmic",
+        "agentic-purchasing"
+      ],
+      "outputs": 87,
+      "tier": "pro",
+      "description": "All 87 structured artifacts across 18 programs â full AI-native governance layer",
+      "api_call": {
+        "method": "tools/call",
+        "tool": "analyze_repo",
+        "requires_auth": true
+      }
+    },
+    {
+      "id": "dev-essentials",
+      "name": "Developer Essentials",
+      "programs": [
+        "search",
+        "skills",
+        "debug",
+        "frontend",
+        "optimization",
+        "superpowers"
+      ],
+      "outputs": 27,
+      "tier": "pro",
+      "description": "Core development artifacts: context, AI rules, debug, frontend, optimization, and superpowers",
+      "api_call": {
+        "method": "tools/call",
+        "tool": "analyze_repo",
+        "requires_auth": true
+      }
+    },
+    {
+      "id": "brand-marketing",
+      "name": "Brand & Marketing Suite",
+      "programs": [
+        "brand",
+        "marketing",
+        "seo",
+        "canvas"
+      ],
+      "outputs": 19,
+      "tier": "pro",
+      "description": "Brand guidelines, marketing playbooks, SEO rules, and visual design artifacts",
+      "api_call": {
+        "method": "tools/call",
+        "tool": "analyze_repo",
+        "requires_auth": true
+      }
+    }
+  ],
+  "agent_endpoints": [
+    {
+      "path": "/mcp",
+      "method": "POST",
+      "description": "MCP Streamable HTTP â primary agent interface (JSON-RPC 2.0)"
+    },
+    {
+      "path": "/mcp",
+      "method": "GET",
+      "description": "MCP SSE â server-initiated messages"
+    },
+    {
+      "path": "/v1/accounts",
+      "method": "POST",
+      "description": "Create account and get API key"
+    },
+    {
+      "path": "/v1/account",
+      "method": "GET",
+      "description": "Get current account info (requires auth)"
+    },
+    {
+      "path": "/v1/programs",
+      "method": "GET",
+      "description": "List all programs and their outputs"
+    }
+  ],
+  "auth": {
+    "type": "bearer",
+    "header": "Authorization",
+    "format": "Bearer <raw_key>",
+    "obtain": "POST /v1/accounts â api_key.raw_key"
+  }
+}

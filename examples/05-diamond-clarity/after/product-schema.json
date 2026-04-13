@@ -1,0 +1,141 @@
+﻿{
+  "schema_version": "1.0",
+  "product": "AXIS Toolbox",
+  "generated_for": "Diamond Clarity",
+  "generated_at": "2026-04-13",
+  "mcp_endpoint": "POST /mcp",
+  "repo_commerce_profile": {
+    "detected_payment_providers": [],
+    "capabilities": {
+      "checkout_flow": true,
+      "recurring_billing": false,
+      "sca_3ds2": true,
+      "dispute_handling": false,
+      "payment_webhooks": false
+    },
+    "ap2_mandate_compliance": {
+      "mandate_data_format": "AP2 Article 2 â standardized mandate object with payment_method, amount, currency, mandate_type, sca_exemption_reason",
+      "ucp_settlement_path": "UCP Article 5 â settlement instruction with clearing_system, settlement_currency, value_date",
+      "visa_intelligent_commerce": "Visa IC â network tokenization, token service provider (TSP) integration, device binding",
+      "ready_for_autonomous_purchase": true
+    }
+  },
+  "programs": [
+    {
+      "slug": "search",
+      "tier": "free",
+      "outputs": 5,
+      "description": "Context map, repo profile, architecture summary, dependency hotspots, symbol index"
+    },
+    {
+      "slug": "skills",
+      "tier": "free",
+      "outputs": 5,
+      "description": "AGENTS.md, CLAUDE.md, .cursorrules, workflow pack, policy pack"
+    },
+    {
+      "slug": "debug",
+      "tier": "free",
+      "outputs": 4,
+      "description": "Debug playbook, incident template, tracing rules, root cause checklist"
+    },
+    {
+      "slug": "frontend",
+      "tier": "pro",
+      "outputs": 4,
+      "description": "Frontend rules, component guidelines, layout patterns, UI audit"
+    },
+    {
+      "slug": "seo",
+      "tier": "pro",
+      "outputs": 5,
+      "description": "SEO rules, schema recommendations, route priority map, content audit, meta tag audit"
+    },
+    {
+      "slug": "optimization",
+      "tier": "pro",
+      "outputs": 4,
+      "description": "Optimization rules, prompt diff report, cost estimate, token budget plan"
+    },
+    {
+      "slug": "theme",
+      "tier": "pro",
+      "outputs": 5,
+      "description": "Design tokens, theme CSS, theme guidelines, component theme map, dark mode tokens"
+    },
+    {
+      "slug": "brand",
+      "tier": "pro",
+      "outputs": 5,
+      "description": "Brand guidelines, voice and tone, content constraints, messaging system, channel rulebook"
+    },
+    {
+      "slug": "superpowers",
+      "tier": "pro",
+      "outputs": 5,
+      "description": "Superpower pack, workflow registry, test generation rules, refactor checklist, automation pipeline"
+    },
+    {
+      "slug": "marketing",
+      "tier": "pro",
+      "outputs": 5,
+      "description": "Campaign brief, funnel map, sequence pack, CRO playbook, A/B test plan"
+    },
+    {
+      "slug": "notebook",
+      "tier": "pro",
+      "outputs": 5,
+      "description": "Notebook summary, source map, study brief, research threads, citation index"
+    },
+    {
+      "slug": "obsidian",
+      "tier": "pro",
+      "outputs": 5,
+      "description": "Obsidian skill pack, vault rules, graph prompt map, linking policy, template pack"
+    },
+    {
+      "slug": "mcp",
+      "tier": "pro",
+      "outputs": 4,
+      "description": "MCP config, connector map, capability registry, server manifest"
+    },
+    {
+      "slug": "artifacts",
+      "tier": "pro",
+      "outputs": 5,
+      "description": "Generated component, dashboard widget, embed snippet, artifact spec, component library"
+    },
+    {
+      "slug": "remotion",
+      "tier": "pro",
+      "outputs": 5,
+      "description": "Remotion script, scene plan, render config, asset checklist, storyboard"
+    },
+    {
+      "slug": "canvas",
+      "tier": "pro",
+      "outputs": 5,
+      "description": "Canvas spec, social pack, poster layouts, asset guidelines, brand board"
+    },
+    {
+      "slug": "algorithmic",
+      "tier": "pro",
+      "outputs": 5,
+      "description": "Generative sketch, parameter pack, collection map, export manifest, variation matrix"
+    },
+    {
+      "slug": "agentic-purchasing",
+      "tier": "pro",
+      "outputs": 5,
+      "description": "Purchasing playbook, product schema, checkout flow, negotiation rules, commerce registry"
+    }
+  ],
+  "purchase_endpoint": "POST /v1/billing/purchase",
+  "auth": {
+    "type": "bearer",
+    "header": "Authorization",
+    "format": "Bearer <api_key>"
+  },
+  "total_programs": 18,
+  "total_outputs": 87
+}

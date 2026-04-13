@@ -1,0 +1,25 @@
+{
+  "name": "pmd-customizer-fe",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "pmd:normalize": "node scripts/normalize-masks.cjs masks/dist/masks.json",
+    "build": "npm run build:masks && npm run pmd:normalize && vite build",
+    "build:debug": "npm run build:masks && npm run pmd:normalize && vite build --mode debug",
+    "build:masks": "node masks/src/build.js",
+    "build:real-masks": "node scripts/generate-real-masks.js",
+    "build:production": "npm run build:real-masks && npm run pmd:normalize && vite build",
+    "verify": "node ./scripts/check-bundle.mjs && es-check es2020 ./includes/assets/dist/index.js"
+  },
+  "devDependencies": {
+    "@babel/parser": "^7.25.0",
+    "es-check": "^7.2.1",
+    "terser": "^5.16.0",
+    "typescript": "^5.4.5",
+    "vite": "^5.2.0"
+  },
+  "dependencies": {
+    "csv-parser": "^3.2.0"
+  }
+}
