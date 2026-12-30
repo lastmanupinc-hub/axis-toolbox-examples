@@ -234,3 +234,9 @@ That's the honest pitch: you don't need a polished codebase to get agent-ready. 
 ---
 
 **Want this for your own repo? Call `prepare_for_agentic_purchasing` via [AXIS Toolbox](https://smithery.ai/servers/lastmanupinc-hub/axis-toolbox).**
+
+---
+
+## Hosted / commercial
+
+From the same author: [Axis' Iliad](https://iliad.trustfabric.ai) turns any codebase into agent-ready artifacts (AGENTS.md, CLAUDE.md, .cursorrules, MCP configs; 152 generators). Plans: [pricing](https://iliad.trustfabric.ai/pricing) (Free, Starter $29/mo, Pro $99/mo, Growth $299/mo, Enterprise).
