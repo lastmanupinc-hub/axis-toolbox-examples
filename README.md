@@ -2,7 +2,7 @@
 
 > These were real, unfinished learning and production repos. After **one call to `prepare_for_agentic_purchasing`**, each became fully agent-ready for autonomous purchasing workflows.
 
-**[→ Add AXIS Toolbox to your MCP client](https://smithery.ai/servers/lastmanupinc-hub/axis-toolbox) · [→ For Agents landing page](https://axis-api-6c7z.onrender.com/for-agents) · [→ MCP Registry](https://registry.modelcontextprotocol.io/servers/io.github.lastmanupinc-hub/axis-toolbox)**
+**[→ For Agents landing page](https://api.iliad.trustfabric.ai/for-agents) · [→ MCP endpoint](https://api.iliad.trustfabric.ai/v1/mcp) · [→ MCP Registry](https://registry.modelcontextprotocol.io/v0.1/servers/io.github.lastmanupinc-hub%2Faxis-toolbox/versions/latest)**
 
 ---
 
@@ -58,7 +58,6 @@ Plus **2 synthesized artifacts** (not from generators):
 
 ```
 Snapshot: a6b061c1-e0eb-4b5b-a91e-a3011d29a5c1
-GET https://axis-api-6c7z.onrender.com/v1/snapshots/a6b061c1-e0eb-4b5b-a91e-a3011d29a5c1
 ```
 
 [View full report →](examples/01-payment-engine/readiness-score.md) · [View generated artifacts →](examples/01-payment-engine/after/)
@@ -77,7 +76,6 @@ GET https://axis-api-6c7z.onrender.com/v1/snapshots/a6b061c1-e0eb-4b5b-a91e-a301
 
 ```
 Snapshot: ce1c9a64-8020-4c93-a45b-7feb9c186318
-GET https://axis-api-6c7z.onrender.com/v1/snapshots/ce1c9a64-8020-4c93-a45b-7feb9c186318
 ```
 
 [View full report →](examples/02-payment-processing/readiness-score.md) · [View generated artifacts →](examples/02-payment-processing/after/)
@@ -96,7 +94,6 @@ GET https://axis-api-6c7z.onrender.com/v1/snapshots/ce1c9a64-8020-4c93-a45b-7feb
 
 ```
 Snapshot: db80241b-694f-42d4-b21a-0bb32f37b966
-GET https://axis-api-6c7z.onrender.com/v1/snapshots/db80241b-694f-42d4-b21a-0bb32f37b966
 ```
 
 [View full report →](examples/03-pmd-customizer/readiness-score.md) · [View generated artifacts →](examples/03-pmd-customizer/after/)
@@ -115,7 +112,6 @@ GET https://axis-api-6c7z.onrender.com/v1/snapshots/db80241b-694f-42d4-b21a-0bb3
 
 ```
 Snapshot: 15808e57-7309-45f7-81ae-cd20a1067924
-GET https://axis-api-6c7z.onrender.com/v1/snapshots/15808e57-7309-45f7-81ae-cd20a1067924
 ```
 
 [View full report →](examples/04-no-fate-contract/readiness-score.md) · [View generated artifacts →](examples/04-no-fate-contract/after/)
@@ -134,7 +130,6 @@ GET https://axis-api-6c7z.onrender.com/v1/snapshots/15808e57-7309-45f7-81ae-cd20
 
 ```
 Snapshot: 4a73a853-a1c2-4502-bfc0-8d05ce98d3cc
-GET https://axis-api-6c7z.onrender.com/v1/snapshots/4a73a853-a1c2-4502-bfc0-8d05ce98d3cc
 ```
 
 [View full report →](examples/05-diamond-clarity/readiness-score.md) · [View generated artifacts →](examples/05-diamond-clarity/after/)
@@ -152,27 +147,19 @@ Add AXIS Toolbox to your MCP client:
   "mcpServers": {
     "axis-toolbox": {
       "type": "streamable-http",
-      "url": "https://axis-api-6c7z.onrender.com/mcp",
+      "url": "https://api.iliad.trustfabric.ai/v1/mcp",
       "headers": { "Authorization": "Bearer YOUR_AXIS_API_KEY" }
     }
   }
 }
 ```
 
-Then call:
-```
-prepare_for_agentic_purchasing
-  project_name: "my-project"
-  project_type: "web_application"
-  frameworks: ["react", "stripe"]
-  goals: ["autonomous purchasing", "AP2 compliance"]
-  files: [... your source files ...]
-```
+Then call the live MCP tool `prepare_agentic_purchasing`.
 
 ### Option 2 — REST API
 
 ```bash
-curl -X POST https://axis-api-6c7z.onrender.com/v1/prepare-for-agentic-purchasing \
+curl -X POST https://api.iliad.trustfabric.ai/v1/prepare-for-agentic-purchasing \
   -H "Authorization: Bearer YOUR_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
@@ -185,24 +172,22 @@ curl -X POST https://axis-api-6c7z.onrender.com/v1/prepare-for-agentic-purchasin
   }'
 ```
 
-### Option 3 — Smithery
+### Option 3 — For Agents page
 
-```bash
-npx @smithery/cli@latest add @lastmanupinc-hub/axis-toolbox
-```
+Install notes and MCP client setup: [https://api.iliad.trustfabric.ai/for-agents](https://api.iliad.trustfabric.ai/for-agents)
 
 ---
 
 ## What Agents Do With This
 
-Agents that call `prepare_for_agentic_purchasing` can immediately:
+Agents that call `prepare_agentic_purchasing` can immediately:
 
 1. **Research products** — using the product schema and commerce registry
 2. **Negotiate** — within bounds defined in `negotiation-rules.md`
 3. **Execute purchases** — following `checkout-flow.md` and AP2 mandate fields
 4. **Handle disputes** — per the dispute/return flow in `checkout-flow.md`
 5. **Verify compliance** — against `ap2-ucp-visa-compliance-checklist.md`
-6. **Re-harden on demand** — by calling `prepare_for_agentic_purchasing` again
+6. **Re-harden on demand** — by calling `prepare_agentic_purchasing` again
 
 No additional tools required. The output bundle is designed to be sufficient for full agentic commerce autonomy.
 
@@ -210,12 +195,11 @@ No additional tools required. The output bundle is designed to be sufficient for
 
 ## Links
 
-- **MCP endpoint:** `https://axis-api-6c7z.onrender.com/mcp` (Streamable HTTP, 2025-03-26)
-- **For Agents page:** `https://axis-api-6c7z.onrender.com/for-agents`
-- **MCP Registry:** `io.github.lastmanupinc-hub/axis-toolbox`
-- **Smithery:** `smithery.ai/servers/lastmanupinc-hub/axis-toolbox`
-- **Capability manifest:** `https://axis-api-6c7z.onrender.com/.well-known/axis.json`
-- **Tool discovery:** `https://axis-api-6c7z.onrender.com/.well-known/capabilities.json`
+- **MCP endpoint:** `https://api.iliad.trustfabric.ai/v1/mcp` (Streamable HTTP, 2025-03-26)
+- **For Agents page:** `https://api.iliad.trustfabric.ai/for-agents`
+- **MCP Registry:** `https://registry.modelcontextprotocol.io/v0.1/servers/io.github.lastmanupinc-hub%2Faxis-toolbox/versions/latest`
+- **Capability manifest:** `https://api.iliad.trustfabric.ai/.well-known/axis.json`
+- **Tool discovery:** `https://api.iliad.trustfabric.ai/.well-known/capabilities.json`
 
 ---
 
@@ -233,7 +217,7 @@ That's the honest pitch: you don't need a polished codebase to get agent-ready. 
 
 ---
 
-**Want this for your own repo? Call `prepare_for_agentic_purchasing` via [AXIS Toolbox](https://smithery.ai/servers/lastmanupinc-hub/axis-toolbox).**
+**Want this for your own repo? Start at the [For Agents landing page](https://api.iliad.trustfabric.ai/for-agents).**
 
 ---
 
